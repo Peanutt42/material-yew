@@ -142,7 +142,7 @@ impl Component for App {
             html! {
                 <Link<AppRoute> to={*comp}>
                 <MatListItem value={format!("{:?}", comp)}>
-                {comp.to_string()}
+                    <div>{comp.to_string()}</div>
                 </MatListItem>
                 </Link<AppRoute>>
             }

@@ -1,4 +1,6 @@
-use yew::prelude::*;
+use std::rc::Rc;
+
+use yew::{prelude::*, virtual_dom::VTag};
 
 const SLOT: &str = "subtitle";
 
@@ -28,18 +30,17 @@ impl Component for MatDrawerSubtitle {
         let children = props
             .children
             .iter()
-            .map(|child| {
-                match child {
-                    Html::VTag(mut vtag) => {
-                        vtag.add_attribute("slot", "subtitle");
-                        Html::VTag(vtag)
-                    }
-                    _ => {
-                        html! {
-                             <span slot={SLOT}>
-                                 {child}
-                             </span>
-                        }
+            .map(|child| match child {
+                Html::VTag(vtag) => {
+                    let mut vtag: VTag = (*vtag).clone();
+                    vtag.add_attribute("slot", "subtitle");
+                    Html::VTag(Rc::new(vtag))
+                }
+                _ => {
+                    html! {
+                         <span slot={SLOT}>
+                             {child}
+                         </span>
                     }
                 }
             })

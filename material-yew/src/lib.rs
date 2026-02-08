@@ -56,14 +56,14 @@ macro_rules! component {
             fn create(_: &Context<Self>) -> Self {
                 $mwc_to_initialize::ensure_loaded();
                 Self
-           }
+            }
 
             fn view(&self, ctx: &Context<Self>) -> Html {
                 let props = ctx.props();
                 $html(props)
-           }
-       }
-   };
+            }
+        }
+    };
 }
 
 fn bool_to_option(value: bool) -> Option<AttrValue> {

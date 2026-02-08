@@ -8,8 +8,8 @@ edition = "2018"
 
 [dependencies]
 wasm-bindgen = "0.2"
-yew = { version="0.20.0", features = ["csr"] }
-yew-router = "0.17.0"
+yew = { version="0.22.0", features = ["csr"] }
+yew-router = "0.19.0"
 material-yew = { path = "../material-yew", features = ["full"] }
 weblog = "0.3"
 gloo-console = "0.2.3"

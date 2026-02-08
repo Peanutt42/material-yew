@@ -1,6 +1,7 @@
 use std::fmt;
+use std::rc::Rc;
 use yew::prelude::*;
-use yew::virtual_dom::AttrValue;
+use yew::virtual_dom::{AttrValue, VTag};
 
 /// Dialog action type.
 #[derive(Clone, PartialEq)]
@@ -56,12 +57,13 @@ impl Component for MatDialogAction {
             .children
             .iter()
             .map(|child| match child {
-                Html::VTag(mut vtag) => {
+                Html::VTag(vtag) => {
+                    let mut vtag: VTag = (*vtag).clone();
                     vtag.add_attribute("slot", props.action_type.to_string());
                     if let Some(action) = props.action.as_ref() {
                         vtag.add_attribute("dialogAction", action.to_owned());
                     }
-                    Html::VTag(vtag)
+                    Html::VTag(Rc::new(vtag))
                 }
                 _ => html! {
                      <span slot={props.action_type.to_string()} dialogAction={props.action.clone()}>

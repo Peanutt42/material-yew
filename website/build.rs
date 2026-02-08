@@ -44,18 +44,16 @@ fn main() {
                     // Format the whole multi-line code block as HTML all at once
                     let ext = lang.trim();
                     let syntax_set = match ext {
-                        "html" => SyntaxSet::load_defaults_newlines(),
-                        "rs" | "toml" => {
-                            syntect::dumps::from_binary(include_bytes!(
-                                "syntect-dumps/syntax-set.syntax"
-                            ))
-                        }
-                        _ => panic!("language other than html, toml, rust, used"),
+                        "rs" | "toml" => syntect::dumps::from_binary(include_bytes!(
+                            "syntect-dumps/syntax-set.syntax"
+                        )),
+                        _ => SyntaxSet::load_defaults_newlines(),
                     };
 
-                    let syntax = syntax_set
-                        .find_syntax_by_extension(ext)
-                        .unwrap_or_else(|| panic!("{}", ext));
+                    let syntax = syntax_set.find_syntax_by_extension(ext).unwrap_or_else(|| {
+                        // used for bash syntax highlighting
+                        syntax_set.find_syntax_by_extension("txt").unwrap()
+                    });
                     let theme = syntect::dumps::from_binary(include_bytes!(
                         "syntect-dumps/Material-Theme-Lighter.theme"
                     ));
